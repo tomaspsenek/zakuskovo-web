@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zákuskovo – Cukráreň Ilava</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #faf6f0;
+    --beige: #f0e8da;
+    --warm-white: #fffdf9;
+    --brown-light: #c4a882;
+    --brown-mid: #9b7a55;
+    --brown-dark: #5c3d1e;
+    --rose: #e8a5a5;
+    --rose-soft: #f5d5d5;
+    --apricot: #f0b07a;
+    --apricot-soft: #fae3c8;
+    --pistachio: #a8c5a0;
+    --pistachio-soft: #d8ead5;
+    --text-dark: #2d1f0e;
+    --text-mid: #6b4c2e;
+    --text-light: #a08060;
+    --shadow-soft: 0 4px 24px rgba(92,61,30,0.08);
+    --shadow-card: 0 8px 40px rgba(92,61,30,0.12);
+    --radius: 20px;
+    --radius-lg: 32px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,168,130,0.2);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow-soft); }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--brown-dark);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--apricot); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--text-mid);
+    font-size: .9rem; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--brown-dark); }
+
+  .nav-cta {
+    background: var(--brown-dark); color: #fff;
+    padding: 10px 22px; border-radius: 50px;
+    text-decoration: none; font-size: .88rem; font-weight: 500;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--brown-mid); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--brown-dark); border-radius: 2px; transition: .3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 60px;
+    gap: 4rem;
+    background: var(--warm-white);
+    position: relative; overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--apricot-soft) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, var(--rose-soft) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--apricot-soft); color: var(--brown-dark);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: .8rem; font-weight: 500; margin-bottom: 1.5rem;
+    border: 1px solid var(--apricot);
+  }
+  .hero-badge::before { content: '✦'; color: var(--apricot); }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 700; line-height: 1.05;
+    color: var(--brown-dark);
+    margin-bottom: 1rem;
+  }
+  .hero-title em { font-style: italic; color: var(--apricot); }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--text-mid); margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .hero-desc {
+    font-size: 1rem; color: var(--text-light);
+    line-height: 1.7; max-width: 460px; margin-bottom: 2.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--brown-dark); color: #fff;
+    padding: 14px 32px; border-radius: 50px;
+    text-decoration: none; font-weight: 500; font-size: .95rem;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 16px rgba(92,61,30,0.25);
+  }
+  .btn-primary:hover { background: var(--brown-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(92,61,30,0.3); }
+
+  .btn-secondary {
+    background: transparent; color: var(--brown-dark);
+    padding: 14px 32px; border-radius: 50px;
+    text-decoration: none; font-weight: 500; font-size: .95rem;
+    border: 2px solid var(--brown-light);
+    transition: border-color .2s, background .2s, transform .15s;
+  }
+  .btn-secondary:hover { border-color: var(--brown-dark); background: var(--beige); transform: translateY(-2px); }
+
+  .hero-visual { position: relative; z-index: 2; }
+
+  .hero-img-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 180px;
+    gap: 12px;
+  }
+
+  .hero-img-grid img {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: var(--radius);
+    transition: transform .4s ease;
+  }
+  .hero-img-grid img:hover { transform: scale(1.03); }
+  .hero-img-grid .img-big { grid-row: span 2; border-radius: var(--radius-lg); }
+
+  .hero-stats {
+    display: flex; gap: 1.5rem; margin-top: 2.5rem; flex-wrap: wrap;
+  }
+  .stat {
+    display: flex; flex-direction: column;
+    align-items: flex-start;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--brown-dark);
+    line-height: 1;
+  }
+  .stat-label { font-size: .8rem; color: var(--text-light); margin-top: 2px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 5%; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--brown-mid); font-size: .82rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+  .section-label::before, .section-label::after {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--brown-light);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; color: var(--brown-dark);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--apricot); }
+
+  .section-desc {
+    font-size: 1rem; color: var(--text-light);
+    line-height: 1.7; max-width: 580px;
+  }
+
+  /* ── O NÁS ── */
+  #o-nas {
+    background: var(--warm-white);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+
+  .about-visual { position: relative; }
+
+  .about-main-img {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .about-badge-float {
+    position: absolute; bottom: -24px; right: -24px;
+    background: var(--brown-dark); color: #fff;
+    padding: 20px 24px; border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+  .about-badge-float .big { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; display: block; }
+  .about-badge-float .small { font-size: .78rem; opacity: .8; margin-top: 2px; display: block; }
+
+  .about-text { padding-right: 2rem; }
+
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+  .feature-card {
+    background: var(--beige); border-radius: var(--radius);
+    padding: 1.2rem; transition: transform .25s, box-shadow .25s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+  .feature-icon { font-size: 1.6rem; margin-bottom: .5rem; display: block; }
+  .feature-title { font-weight: 600; font-size: .9rem; color: var(--brown-dark); margin-bottom: 4px; }
+  .feature-desc { font-size: .82rem; color: var(--text-light); line-height: 1.5; }
+
+  /* ── PONUKA ── */
+  #ponuka { background: var(--beige); }
+
+  .ponuka-header { text-align: center; margin-bottom: 3.5rem; }
+  .ponuka-header .section-label { justify-content: center; }
+  .ponuka-header .section-desc { margin: 0 auto; text-align: center; }
+
+  .ponuka-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .ponuka-card {
+    background: var(--warm-white);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .3s, box-shadow .3s;
+    border: 2px solid transparent;
+    position: relative; overflow: hidden;
+  }
+  .ponuka-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--apricot-soft), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  .ponuka-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); border-color: var(--apricot); }
+  .ponuka-card:hover::before { opacity: 1; }
+
+  .ponuka-card-icon { font-size: 2.8rem; margin-bottom: 1rem; position: relative; z-index: 1; }
+  .ponuka-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--brown-dark);
+    margin-bottom: .5rem; position: relative; z-index: 1;
+  }
+  .ponuka-card-desc { font-size: .82rem; color: var(--text-light); line-height: 1.5; position: relative; z-index: 1; }
+
+  /* ── DEZERTY ── */
+  #dezerty { background: var(--warm-white); }
+
+  .dezerty-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; margin-top: 3rem;
+  }
+
+  .dezerty-photos {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .dezerty-photos img {
+    width: 100%; aspect-ratio: 1; object-fit: cover;
+    border-radius: var(--radius);
+    transition: transform .4s, box-shadow .4s;
+  }
+  .dezerty-photos img:hover { transform: scale(1.04); box-shadow: var(--shadow-card); }
+  .dezerty-photos img:first-child { aspect-ratio: 2/1.4; grid-column: span 2; border-radius: var(--radius-lg); }
+
+  .dezerty-text .section-desc { max-width: 100%; }
+
+  .dezerty-highlights {
+    margin-top: 2rem; display: flex; flex-direction: column; gap: .8rem;
+  }
+  .highlight-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; border-radius: var(--radius);
+    background: var(--beige);
+    transition: background .25s;
+  }
+  .highlight-row:hover { background: var(--apricot-soft); }
+  .highlight-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--apricot); flex-shrink: 0; }
+  .highlight-text { font-size: .9rem; color: var(--text-mid); font-weight: 500; }
+
+  /* ── ATMOSFÉRA ── */
+  #atmosfera {
+    background: var(--brown-dark);
+    color: #fff; position: relative; overflow: hidden;
+  }
+  #atmosfera::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(240,176,122,0.15) 0%, transparent 70%);
+  }
+
+  .atmosfera-inner {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 5rem; align-items: center; position: relative; z-index: 1;
+  }
+
+  .atmosfera-text .section-label { color: var(--apricot); }
+  .atmosfera-text .section-label::before,
+  .atmosfera-text .section-label::after { background: rgba(240,176,122,0.4); }
+  .atmosfera-text .section-title { color: #fff; }
+  .atmosfera-text .section-desc { color: rgba(255,255,255,0.7); }
+
+  .atmosfera-perks {
+    margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem;
+  }
+  .perk {
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .perk-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(240,176,122,0.15); border: 1px solid rgba(240,176,122,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .perk-content {}
+  .perk-title { font-weight: 600; color: #fff; font-size: .95rem; margin-bottom: 3px; }
+  .perk-desc { font-size: .82rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+  .atmosfera-img-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    grid-template-rows: 300px 200px;
+    gap: 12px;
+  }
+  .atmosfera-img-grid img {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: var(--radius);
+    transition: transform .4s;
+  }
+  .atmosfera-img-grid img:hover { transform: scale(1.03); }
+  .atmosfera-img-grid img:first-child { grid-column: span 2; border-radius: var(--radius-lg); }
+
+  /* ── PREČO PRÍSŤ ── */
+  #preco { background: var(--cream); }
+
+  .preco-header { text-align: center; margin-bottom: 3.5rem; }
+  .preco-header .section-label { justify-content: center; }
+
+  .preco-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .preco-card {
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--warm-white);
+    box-shadow: var(--shadow-soft);
+    transition: transform .3s, box-shadow .3s;
+    border-top: 4px solid transparent;
+    position: relative; overflow: hidden;
+  }
+  .preco-card:nth-child(1) { border-top-color: var(--apricot); }
+  .preco-card:nth-child(2) { border-top-color: var(--rose); }
+  .preco-card:nth-child(3) { border-top-color: var(--pistachio); }
+  .preco-card:nth-child(4) { border-top-color: var(--brown-light); }
+  .preco-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
+
+  .preco-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .preco-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--brown-dark); margin-bottom: .6rem;
+  }
+  .preco-desc { font-size: .88rem; color: var(--text-light); line-height: 1.6; }
+
+  /* ── GALÉRIA ── */
+  #galeria { background: var(--beige); padding-bottom: 0; }
+
+  .galeria-header { text-align: center; margin-bottom: 3rem; }
+  .galeria-header .section-label { justify-content: center; }
+
+  .galeria-masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 260px 200px 200px;
+    gap: 12px;
+  }
+
+  .galeria-item {
+    overflow: hidden; border-radius: var(--radius);
+    position: relative; cursor: pointer;
+  }
+  .galeria-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s ease;
+  }
+  .galeria-item:hover img { transform: scale(1.07); }
+
+  .galeria-item::after {
+    content: attr(data-label);
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 20px 16px 16px;
+    background: linear-gradient(transparent, rgba(44,31,14,0.75));
+    color: #fff; font-size: .85rem; font-weight: 500;
+    transform: translateY(100%); transition: transform .3s;
+  }
+  .galeria-item:hover::after { transform: translateY(0); }
+
+  .galeria-item.large { grid-row: span 2; }
+  .galeria-item.wide { grid-column: span 2; }
+
+  /* ── KONTAKT ── */
+  #kontakt {
+    background: var(--warm-white);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+
+  .kontakt-text .section-desc { margin-bottom: 2rem; }
+
+  .kontakt-info { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+
+  .kontakt-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 18px; border-radius: var(--radius);
+    background: var(--beige);
+  }
+  .kontakt-row-icon {
+    font-size: 1.2rem; flex-shrink: 0; margin-top: 1px;
+  }
+  .kontakt-row-label { font-size: .75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+  .kontakt-row-value { font-size: .95rem; color: var(--brown-dark); font-weight: 500; }
+
+  .kontakt-btns { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+  .btn-kontakt {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 50px;
+    font-size: .88rem; font-weight: 500; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-kontakt:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+  .btn-kontakt.call { background: var(--brown-dark); color: #fff; }
+  .btn-kontakt.nav { background: var(--pistachio-soft); color: var(--brown-dark); }
+  .btn-kontakt.ig { background: var(--rose-soft); color: var(--brown-dark); }
+  .btn-kontakt.fb { background: var(--apricot-soft); color: var(--brown-dark); }
+
+  .kontakt-map {
+    border-radius: var(--radius-lg); overflow: hidden;
+    box-shadow: var(--shadow-card); height: 380px;
+  }
+  .kontakt-map iframe { width: 100%; height: 100%; border: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown-dark); color: rgba(255,255,255,0.8);
+    padding: 40px 5%; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: #fff;
+    margin-bottom: .5rem;
+  }
+  .footer-logo span { color: var(--apricot); }
+  .footer-tagline { font-size: .88rem; opacity: .65; margin-bottom: 1.5rem; }
+  .footer-contact { font-size: .85rem; opacity: .6; line-height: 1.8; }
+  .footer-divider { width: 40px; height: 1px; background: rgba(240,176,122,0.4); margin: 1.5rem auto; }
+  .footer-bottom { font-size: .78rem; opacity: .4; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: .1s; }
+  .fade-up:nth-child(3) { transition-delay: .2s; }
+  .fade-up:nth-child(4) { transition-delay: .3s; }
+  .fade-up:nth-child(5) { transition-delay: .4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding-top: 120px; }
+    .hero-img-grid { grid-template-rows: 200px 140px; }
+    #o-nas, .dezerty-layout, .atmosfera-inner, #kontakt { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-text { padding-right: 0; }
+    .about-badge-float { right: 0; bottom: -10px; }
+    .galeria-masonry { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .galeria-item.large, .galeria-item.wide { grid-column: span 1; grid-row: span 1; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  @media (max-width: 560px) {
+    section { padding: 60px 5%; }
+    .ponuka-grid { grid-template-columns: 1fr 1fr; }
+    .galeria-masonry { grid-template-columns: 1fr; }
+    .hero-img-grid { grid-template-columns: 1fr; grid-template-rows: 260px; }
+    .hero-img-grid img:not(:first-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Záku<span>skovo</span></div>
+  <ul class="nav-links">
+    <li><a href="#o-nas">O nás</a></li>
+    <li><a href="#ponuka">Ponuka</a></li>
+    <li><a href="#dezerty">Dezerty</a></li>
+    <li><a href="#galeria">Galéria</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="#kontakt" class="nav-cta">Navštíviť nás</a>
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Cukráreň · Ilava</div>
+    <h1 class="hero-title">Záku<em>skovo</em></h1>
+    <p class="hero-subtitle">Sladké miesto pre váš deň</p>
+    <p class="hero-desc">Útulná cukráreň s domácimi zákuskami, čerstvými tortami a výbornou kávou v srdci Ilavy. Príďte si pochutnať a oddýchnuť.</p>
+    <div class="hero-btns">
+      <a href="#ponuka" class="btn-primary">Naša ponuka</a>
+      <a href="#kontakt" class="btn-secondary">Navštíviť nás</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">4.4★</span><span class="stat-label">Google hodnotenie</span></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Domáca výroba</span></div>
+      <div class="stat"><span class="stat-num">Denne</span><span class="stat-label">Čerstvé dezerty</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-grid">
+      <img src="foto4.png" alt="Interiér cukrárne Zákuskovo" class="img-big">
+      <img src="foto2.png" alt="Výber zákuskov">
+      <img src="foto3.png" alt="Dezerty">
+    </div>
+  </div>
+</section>
+
+<!-- O NÁS -->
+<section id="o-nas">
+  <div class="about-visual fade-up">
+    <img src="foto4.png" alt="Priestor cukrárne Zákuskovo" class="about-main-img">
+    <div class="about-badge-float">
+      <span class="big">🍰</span>
+      <span class="small">Čerstvé každý deň</span>
+    </div>
+  </div>
+  <div class="about-text fade-up">
+    <div class="section-label">O nás</div>
+    <h2 class="section-title">Moderná cukráreň<br><em>s dušou domova</em></h2>
+    <p class="section-desc">Vitajte v Zákuskove – mieste, kde každý kúsok rozmaznáva chuťové poháriky. Naša cukráreň kombinuje príjemný moderný interiér s tradičnou receptúrou domácich dezertov. Každý deň pre vás pripravujeme čerstvé torty, zákusky a dezerty s láskou a starostlivosťou.</p>
+    <div class="about-features">
+      <div class="feature-card">
+        <span class="feature-icon">🏡</span>
+        <div class="feature-title">Útulné prostredie</div>
+        <div class="feature-desc">Pohodlné kreslá a mäkké sedenie pre váš oddych</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">👨‍🍳</span>
+        <div class="feature-title">Domáca výroba</div>
+        <div class="feature-desc">Každý zákusok pripravený s rúk cukrára</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">☕</span>
+        <div class="feature-title">Výborná káva</div>
+        <div class="feature-desc">Kvalitná káva ku každému dezertu</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">👨‍👩‍👧</span>
+        <div class="feature-title">Pre celú rodinu</div>
+        <div class="feature-desc">Ideálne miesto na stretnutia a posedenia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PONUKA -->
+<section id="ponuka">
+  <div class="ponuka-header fade-up">
+    <div class="section-label">Ponuka</div>
+    <h2 class="section-title">Čo u nás nájdete</h2>
+    <p class="section-desc">Každý deň čerstvá ponuka plná sladkých pokušení pre každý vkus a každú príležitosť.</p>
+  </div>
+  <div class="ponuka-grid">
+    <div class="ponuka-card fade-up">
+      <div class="ponuka-card-icon">🎂</div>
+      <div class="ponuka-card-title">Zákusky & torty</div>
+      <div class="ponuka-card-desc">Klasické aj moderné torty a zákusky z čerstvých ingrediencií</div>
+    </div>
+    <div class="ponuka-card fade-up">
+      <div class="ponuka-card-icon">🍮</div>
+      <div class="ponuka-card-title">Dezerty z vitríny</div>
+      <div class="ponuka-card-desc">Pestrá vitrína plná lákavých dezertov každý deň</div>
+    </div>
+    <div class="ponuka-card fade-up">
+      <div class="ponuka-card-icon">☕</div>
+      <div class="ponuka-card-title">Káva & teplé nápoje</div>
+      <div class="ponuka-card-desc">Espresso, cappuccino, latte, čaj a horúca čokoláda</div>
+    </div>
+    <div class="ponuka-card fade-up">
+      <div class="ponuka-card-icon">🥤</div>
+      <div class="ponuka-card-title">Studené nápoje</div>
+      <div class="ponuka-card-desc">Limonády, džúsy a osviežujúce studené nápoje</div>
+    </div>
+    <div class="ponuka-card fade-up">
+      <div class="ponuka-card-icon">🌸</div>
+      <div class="ponuka-card-title">Sezónne špeciality</div>
+      <div class="ponuka-card-desc">Limitovaná ponuka podľa ročného obdobia a sviatkov</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEZERTY -->
+<section id="dezerty">
+  <div class="dezerty-layout">
+    <div class="dezerty-photos fade-up">
+      <img src="foto1.png" alt="Výber dezertov Zákuskovo">
+      <img src="foto2.png" alt="Čokoládový dezert">
+      <img src="foto3.png" alt="Medový zákusok">
+    </div>
+    <div class="dezerty-text fade-up">
+      <div class="section-label">Naše dezerty</div>
+      <h2 class="section-title">Každý kúsok<br>je <em>malý zázrak</em></h2>
+      <p class="section-desc">Naše dezerty vznikajú denne s láskou a dôrazom na kvalitu. Používame čerstvé suroviny a overené recepty, ktoré sa prenášajú z generácie na generáciu. Vitrína je plná – príďte si vybrať!</p>
+      <div class="dezerty-highlights">
+        <div class="highlight-row"><div class="highlight-dot"></div><div class="highlight-text">Čerstvé torty podľa výberu</div></div>
+        <div class="highlight-row"><div class="highlight-dot"></div><div class="highlight-text">Ovocné a čokoládové dezerty</div></div>
+        <div class="highlight-row"><div class="highlight-dot"></div><div class="highlight-text">Medové rezy a klasické zákusky</div></div>
+        <div class="highlight-row"><div class="highlight-dot"></div><div class="highlight-text">Sezónne špeciality a novinky</div></div>
+        <div class="highlight-row"><div class="highlight-dot"></div><div class="highlight-text">Torty na objednávku</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSFÉRA -->
+<section id="atmosfera">
+  <div class="atmosfera-inner">
+    <div class="atmosfera-text fade-up">
+      <div class="section-label">Atmosféra</div>
+      <h2 class="section-title">Priestor, kde<br><em>čas spomalí</em></h2>
+      <p class="section-desc">Presvetlený interiér s veľkými oknami, pohodlné sedenie a pokojná atmosféra – to je Zákuskovo. Ideálne miesto na sladký oddych uprostred dňa alebo stretnutie s priateľmi.</p>
+      <div class="atmosfera-perks">
+        <div class="perk">
+          <div class="perk-icon">🪟</div>
+          <div class="perk-content">
+            <div class="perk-title">Presvetlený interiér</div>
+            <div class="perk-desc">Veľké okná a príjemné teplé osvetlenie</div>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">🛋️</div>
+          <div class="perk-content">
+            <div class="perk-title">Pohodlné sedenie</div>
+            <div class="perk-desc">Mäkké kreslá a lavičky pre dlhé posedenia</div>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">🤫</div>
+          <div class="perk-content">
+            <div class="perk-title">Pokojná atmosféra</div>
+            <div class="perk-desc">Tichý kút na oddych a obnovenie energie</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="atmosfera-img-grid fade-up">
+      <img src="foto4.png" alt="Interiér cukrárne">
+      <img src="foto2.png" alt="Posedenie pri dezertoch">
+      <img src="foto1.png" alt="Dezerty na stole">
+    </div>
+  </div>
+</section>
+
+<!-- PREČO PRÍSŤ -->
+<section id="preco">
+  <div class="preco-header fade-up">
+    <div class="section-label">Prečo Zákuskovo</div>
+    <h2 class="section-title">Dôvody, prečo <em>nás milovať</em></h2>
+  </div>
+  <div class="preco-grid">
+    <div class="preco-card fade-up">
+      <div class="preco-icon">🍰</div>
+      <div class="preco-title">Domáce zákusky</div>
+      <div class="preco-desc">Každý dezert pripravený ručne z kvalitných surovín bez kompromisov v chuti.</div>
+    </div>
+    <div class="preco-card fade-up">
+      <div class="preco-icon">🌿</div>
+      <div class="preco-title">Príjemná atmosféra</div>
+      <div class="preco-desc">Miesto, kde sa budete cítiť ako doma – pokojné, útulné a krásne zariadené.</div>
+    </div>
+    <div class="preco-card fade-up">
+      <div class="preco-icon">☕</div>
+      <div class="preco-title">Kvalitná káva</div>
+      <div class="preco-desc">Voňavá káva, ktorá dokonale dopĺňa každý sladký kúsok z vitríny.</div>
+    </div>
+    <div class="preco-card fade-up">
+      <div class="preco-icon">👨‍👩‍👧‍👦</div>
+      <div class="preco-title">Pre rodiny aj priateľov</div>
+      <div class="preco-desc">Ideálne miesto na rodinné stretnutia, raňajky s priateľmi alebo pokojnú prestávku.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALÉRIA -->
+<section id="galeria">
+  <div class="galeria-header fade-up">
+    <div class="section-label">Galéria</div>
+    <h2 class="section-title">Ochutnajte <em>očami</em></h2>
+  </div>
+  <div class="galeria-masonry">
+    <div class="galeria-item large" data-label="Naša vitrína plná zákuskov">
+      <img src="foto4.png" alt="Vitrína Zákuskovo">
+    </div>
+    <div class="galeria-item" data-label="Čerstvé dezerty">
+      <img src="foto1.png" alt="Čerstvé dezerty">
+    </div>
+    <div class="galeria-item" data-label="Sladké potešenie">
+      <img src="foto2.png" alt="Zákusky na stole">
+    </div>
+    <div class="galeria-item wide" data-label="Čokoládový dezert s malinami">
+      <img src="foto3.png" alt="Čokoládový dezert">
+    </div>
+    <div class="galeria-item" data-label="Medový rez">
+      <img src="foto3.png" alt="Medový rez">
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="kontakt-text fade-up">
+    <div class="section-label">Kontakt</div>
+    <h2 class="section-title">Príďte nás <em>navštíviť</em></h2>
+    <p class="section-desc">Tešíme sa na vás každý deň! Nájdete nás v srdci Ilavy – zastavte sa na šálku kávy a sladký dezert.</p>
+    <div class="kontakt-info">
+      <div class="kontakt-row">
+        <span class="kontakt-row-icon">📍</span>
+        <div>
+          <div class="kontakt-row-label">Adresa</div>
+          <div class="kontakt-row-value">Ľ. Štúra, 019 01 Ilava</div>
+        </div>
+      </div>
+      <div class="kontakt-row">
+        <span class="kontakt-row-icon">🏪</span>
+        <div>
+          <div class="kontakt-row-label">Podnik</div>
+          <div class="kontakt-row-value">Zákuskovo – Cukráreň</div>
+        </div>
+      </div>
+      <div class="kontakt-row">
+        <span class="kontakt-row-icon">⭐</span>
+        <div>
+          <div class="kontakt-row-label">Hodnotenie</div>
+          <div class="kontakt-row-value">4.4 / 5 · Google recenzie</div>
+        </div>
+      </div>
+    </div>
+    <div class="kontakt-btns">
+      <a href="tel:" class="btn-kontakt call">📞 Zavolať</a>
+      <a href="https://maps.google.com/?q=Ľ.+Štúra,+019+01+Ilava" target="_blank" class="btn-kontakt nav">🗺️ Navigovať</a>
+      <a href="https://instagram.com" target="_blank" class="btn-kontakt ig">📸 Instagram</a>
+      <a href="https://facebook.com" target="_blank" class="btn-kontakt fb">👍 Facebook</a>
+    </div>
+  </div>
+  <div class="kontakt-map fade-up">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2636.7!2d18.2331!3d49.0035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zSWxhdmE!5e0!3m2!1ssk!2ssk!4v1710000000000"
+      allowfullscreen loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Záku<span>skovo</span></div>
+  <div class="footer-tagline">Sladké miesto pre váš deň · Ilava</div>
+  <div class="footer-divider"></div>
+  <div class="footer-contact">
+    Ľ. Štúra, 019 01 Ilava<br>
+    Cukráreň · Otvorené každý deň
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">© 2025 Zákuskovo · Cukráreň Ilava · Všetky práva vyhradené</div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Hamburger (mobile)
+  function toggleMenu(btn) {
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '70px'; links.style.left = '0'; links.style.right = '0';
+    links.style.background = 'var(--cream)';
+    links.style.padding = '1rem 5%';
+    links.style.gap = '1rem';
+    links.style.zIndex = '99';
+    links.style.borderBottom = '1px solid var(--beige)';
+    links.style.boxShadow = 'var(--shadow-soft)';
+  }
+</script>
+</body>
+</html>
